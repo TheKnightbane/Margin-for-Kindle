@@ -6,6 +6,12 @@
 
 Paperwhite 5 · Native EPUB reader · Rust · Preview 0.6
 
+[**Download Margin 0.6 for PW5 ↓**](https://github.com/TheKnightbane/Margin-for-Kindle/releases/download/v0.6.0-preview/Margin-0.6-PW5.zip) · [Website](https://theknightbane.github.io/Margin-for-Kindle/) · [Calibre guide](CALIBRE.md)
+
+<img src="Home.png" width="31%" alt="Margin home shelf"> <img src="Panel0.png" width="31%" alt="Live page settings"> <img src="Sleep.png" width="31%" alt="The Citadel sleep artwork">
+
+*Home · Reading controls · The Citadel*
+
 [First steps](#first-steps) · [Calibre](#calibre-over-wi-fi) · [Start on boot](#start-on-boot) · [Performance](#performance)
 
 </div>
@@ -25,12 +31,16 @@ Resume your last book from Home, keep a list of favorites, and line up your next
 
 Set separate colors for Home and reading, adjust brightness and warmth where supported, or hide progress. The Citadel artwork softens behind your shelf and can appear at full size during sleep while Margin is open. Sleep art is experimental and Kindle firmware may override it.
 
+<img src="Tour1.png" width="31%" alt="Page turn tutorial"> <img src="Library.png" width="31%" alt="EPUB library"> <img src="Settings.png" width="31%" alt="Settings and automatic startup">
+
+*Desktop previews with sample titles. Kindle fonts and refresh may vary.*
+
 ## First steps
 
 **Preview for an already jailbroken Kindle Paperwhite 5 with KUAL and X11.** Developed for 1236 × 1648 portrait on firmware 5.17.1.0.3. Margin runs on Amazon firmware and opens unencrypted, text-focused EPUBs directly, without KOReader. PDF, DRM and illustrated layouts are unsupported.
 
 1. Back up your Kindle. Before upgrading, disable automatic startup and save the existing extensions/margin folder.
-2. Extract the PW5 build and copy the margin folder into extensions. Check for `extensions/margin/start.sh`. Restore your preferences, catalog and covers when upgrading.
+2. [Download the installer](https://github.com/TheKnightbane/Margin-for-Kindle/releases/download/v0.6.0-preview/Margin-0.6-PW5.zip) and check the [SHA-256](SHA256SUMS). The installer includes the full Rust source and GPL license. GitHub’s automatic source archives only contain the public site and documentation. Extract the installer and copy the margin folder into extensions. Check for `extensions/margin/start.sh`. Restore your preferences, catalog and covers when upgrading.
 3. Add EPUBs to Books or documents. Eject, open **KUAL → Margin**, and take the tour. Use Settings → Refresh books if needed.
 
 ## Calibre over Wi-Fi
@@ -40,6 +50,8 @@ Set separate colors for Home and reading, adjust brightness and warmth where sup
 3. Browse five EPUBs at a time. Tap **Get**, wait for **Saved**, then open **Home → Library** to read offline. Stop sharing when finished.
 
 Downloads include titles and the first author. Existing copies are skipped. Progress and bookmarks stay on the Kindle. The 128 MiB limit applies per book. Only the default library over private HTTP is supported. Keep authentication on protected servers and use USB instead. Never expose the server to the internet. [Calibre server manual](https://manual.calibre-ebook.com/server.html)
+
+[Full Calibre setup, cover indexing and troubleshooting](CALIBRE.md) · [User guide](GUIDE.md)
 
 ## Start on boot
 

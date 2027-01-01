@@ -2,7 +2,7 @@
 
 # Margin for Kindle
 
-[**Check my Kindle →**](https://theknightbane.github.io/Margin-for-Kindle/#compatibility)　 ·　 [Model support table](#will-margin-run-on-my-kindle)
+[**Check my Kindle →**](https://theknightbane.github.io/Margin-for-Kindle/#compatibility)　 ·　 [Model support table](#will-margin-run-on-my-kindle)　 ·　 [Build for another Kindle](PORTING.md)
 
 
 **A home screen and native EPUB reader for the Kindle Paperwhite 5.**
@@ -19,6 +19,16 @@
 
 > [!IMPORTANT]
 > Requires an **already jailbroken Paperwhite 5** with KUAL, X11 and a 1236 × 1648 portrait display. Developed on firmware 5.17.1.0.3. Other configurations are unverified. Margin runs on Kindle firmware. KOReader is optional.
+
+## Already jailbroken and using a different Kindle?
+
+You can build a **Margin Test** extension for some ARMv7 Kindles with X11. It scales the screen and taps to your resolution and launches manually from KUAL. This is an experimental display test. The regular PW5 installer still supports only the tested configuration.
+
+1. Open **KUAL → KTerm** on the Kindle. Run `uname -m` and `fbset` separately.
+2. Look for `armv7l`. Read the first two numbers on the `geometry` line. Confirm the portrait size and X11 requirements in the guide.
+3. On your computer, use [the step-by-step build guide](PORTING.md) and [port.py](port.py) to generate your own folder. Copy only `margin-test` to `extensions`, eject and choose **KUAL → Margin Test**.
+
+**[Build and test on my Kindle →](PORTING.md)** · [Request support for another device](https://github.com/TheKnightbane/Margin-for-Kindle/issues/new?title=Device%20support%20request)
 
 ## Inside 0.9
 

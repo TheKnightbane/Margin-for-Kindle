@@ -2,6 +2,9 @@
 
 # Margin for Kindle
 
+[**Check my Kindle →**](https://theknightbane.github.io/Margin-for-Kindle/#compatibility)　 ·　 [Model support table](#will-margin-run-on-my-kindle)
+
+
 **A home screen and native EPUB reader for the Kindle Paperwhite 5.**
 
 [![Preview 0.9](https://img.shields.io/badge/preview-0.9-225544?style=flat-square)](https://theknightbane.github.io/Margin-for-Kindle/) ![Platform](https://img.shields.io/badge/Paperwhite_5-ARMv7-333333?style=flat-square) ![License](https://img.shields.io/badge/license-GPL_3.0_or_later-555555?style=flat-square)
@@ -69,3 +72,35 @@ Margin caches the Home background and thumbnails, delays full scans and updates 
 The download includes Rust source, locked dependencies and build instructions under `margin/source` and `margin/README.md`. [User guide](GUIDE.md) · [License](LICENSE) · [Report a problem](https://github.com/TheKnightbane/Margin-for-Kindle/issues)
 
 Derived from [purry03’s Lean Launcher](https://github.com/purry03/Kindle-Customization-Toolkit). GPL-3.0-or-later. The Citadel is AI-generated. Independent community software, unaffiliated with Amazon, Calibre or Z-Library.
+
+
+## Will Margin run on my Kindle?
+
+[**Check your model, setup and firmware**](https://theknightbane.github.io/Margin-for-Kindle/#compatibility) · [All available builds](https://github.com/TheKnightbane/Margin-for-Kindle/releases)
+
+Open **Settings → Device Options → Device Info** and note the model and firmware version. If you only see a nickname, check the device entry under **Devices** in your Amazon account. Match the product line **and** generation. The regular Kindle and Paperwhite can both say “11th generation.”
+
+| Your Kindle | Margin 0.9 status | What to do |
+| --- | --- | --- |
+| Paperwhite 5 (11th generation), firmware 5.17.1.0.3, jailbroken with KUAL and X11 | Tested configuration | [Back up and install](#install). Launch from KUAL before enabling automatic startup. |
+| Paperwhite 5 on another firmware or an unconfirmed edition such as Signature | Unverified | Wait for confirmation of your exact setup. |
+| Earlier or later Paperwhite, Basic, Oasis, Scribe, Colorsoft or any other Kindle | No verified 0.9 build | Skip the PW5 ZIP. Look for a release that explicitly names your model. |
+| Any model without a jailbreak, KUAL or X11 | Missing prerequisites | The ZIP does not install these components. |
+
+<details>
+<summary>Technical checks and how to request another model</summary>
+
+The executable targets ARMv7 Linux. It checks the X11 screen for **1236 × 1648 portrait** and accepts **8 or 32 bits per pixel**. A different size or pixel format stops launch. Matching numbers alone do not establish support.
+
+If you already have a Kindle terminal, these optional read-only commands report the architecture and framebuffer geometry.
+
+```sh
+uname -m
+fbset
+```
+
+The development unit reports `armv7l` and `geometry 1236 1648 1248 3296 8`. The first two numbers are visible pixels. The next two describe the virtual buffer. This does not verify X11 or safe startup.
+
+[Request model support](https://github.com/TheKnightbane/Margin-for-Kindle/issues/new?title=Device%20support%20request). Include the model, generation, firmware and optional architecture and geometry. **Never post your serial number, account details or a full Device Info screenshot.**
+
+</details>

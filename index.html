@@ -46,4 +46,43 @@
 const buttons=document.querySelectorAll('.tabs button'),screenImage=document.querySelector('#screen');
 buttons.forEach(button=>button.onclick=()=>{buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===button)));screenImage.src=button.dataset.src;screenImage.alt='Margin '+button.textContent+' preview'});
 document.querySelector('a[href="#privacy"]').onclick=()=>document.querySelector('#privacy').open=true;
+// Device compatibility for Margin 0.9
+const check = document.createElement('section');
+check.className='wrap section pair';
+check.id='compatibility';
+check.innerHTML=`<div><div class="tag">Compatibility · Preview 0.9</div>
+<h2>Will it run on<br><em>my Kindle?</em></h2>
+<p>Open Settings → Device Options → Device Info. Check the model and firmware version. If the model is missing, check Devices in your Amazon account. Look for the word <strong>Paperwhite</strong> as well as the generation.</p>
+<p class="fine">This check uses your answers only. It never reads your device or requests a serial number.</p>
+<details style="margin-top:24px"><summary>Technical requirements</summary><p>The PW5 executable targets ARMv7 Linux. Margin checks for a portrait X11 screen of exactly 1236 × 1648 and an 8 or 32 bits-per-pixel format. A different screen size or pixel format stops launch. A matching resolution alone cannot confirm compatibility.</p><p>If you already have a terminal, <code>uname -m</code> and <code>fbset</code> are read-only clues. Use visible geometry, not virtual size. The framebuffer alone cannot verify X11.</p></details></div>
+<div class="card" style="display:block;align-self:start;margin-top:18px">
+<label for="model"><strong>1. Which Kindle do you have?</strong></label>
+<select id="model"><option value="">Choose a model</option><option value="pw5">Paperwhite 5 · 11th generation</option><option>Paperwhite Signature Edition</option><option>Paperwhite · 12th generation or newer</option><option>Paperwhite · 10th generation or older</option><option>Kindle Basic · any generation</option><option>Kindle Oasis</option><option>Kindle Scribe</option><option>Kindle Colorsoft</option><option>Other model or edition</option><option value="unknown">I’m not sure</option></select>
+<div id="more" hidden><label for="setup"><strong>2. Is the Kindle ready?</strong></label><select id="setup"><option value="">Choose your setup</option><option value="yes">Jailbroken with working KUAL and X11</option><option value="no">Missing one or more requirements</option><option value="unknown">I’m not sure</option></select>
+<label for="fw"><strong>3. Which firmware is installed?</strong></label><select id="fw"><option value="">Choose a version</option><option value="tested">5.17.1.0.3</option><option value="other">Another version</option><option value="unknown">I’m not sure</option></select></div>
+<div role="status" aria-live="polite" style="padding:20px;background:#e9f0df;border-radius:14px"><strong id="result"></strong><p id="advice" style="margin-top:6px"></p><a id="next" style="display:inline-block;margin-top:14px;font-weight:600" href="#install">Read installation steps ↓</a></div></div>`;
+document.querySelector('#install').before(check);
+const style=document.createElement('style');
+style.textContent='#compatibility select{display:block;max-width:100%;width:100%;font:inherit;color:inherit;padding:13px 8px;background:white;border:1px solid #869b88;border-radius:10px;margin:10px 0 22px}#compatibility{scroll-margin-top:12px}';
+document.head.append(style);
+document.querySelector('.hero .actions').insertAdjacentHTML('beforeend','<a href="#compatibility">Check my Kindle</a>');
+const field=id=>check.querySelector('#'+id);
+function assess(){
+ const model=field('model').value,setup=field('setup').value,fw=field('fw').value;
+ field('more').hidden=model!=='pw5';
+ function show(title,copy,ok=false){
+  field('result').textContent=title;
+  field('advice').textContent=copy;
+  const next=field('next');next.href=ok?'#install':'https://github.com/TheKnightbane/Margin-for-Kindle/releases';
+  next.textContent=ok?'Read installation steps ↓':'Check available builds ↗';
+ }
+ if(!model||model==='unknown')return show('Check your exact model','The only tested target is Paperwhite 5. An 11th-generation Basic is a different device. Wait until you know the model.');
+ if(model!=='pw5')return show('No verified 0.9 build for this selection','Skip the PW5 installer and automatic startup. Check releases for a package that names your model. You can request support on GitHub with the model and firmware only.');
+ if(setup==='no')return show('Setup incomplete','Margin requires an existing jailbreak, KUAL and X11. The ZIP does not install these. Do not install yet.');
+ if(fw==='other')return show('Firmware unverified','The model matches, but this firmware has not been verified. Wait for a release that lists your version.');
+ if(setup!=='yes'||fw!=='tested')return show('Confirm your setup','Check both the software requirements and firmware before installing. Leave automatic startup off.');
+ show('Matches the tested setup','Back up first. Use portrait orientation, launch manually through KUAL and test reading and exiting before considering optional startup.',true);
+}
+check.addEventListener('change',assess);assess();
+if(location.hash==='#compatibility')check.scrollIntoView();
 </script></body></html>

@@ -5,7 +5,9 @@
 [**Check my Kindle →**](https://theknightbane.github.io/Margin-for-Kindle/#compatibility)　 ·　 [Model support table](#will-margin-run-on-my-kindle)　 ·　 [Build for another Kindle](PORTING.md)
 
 
-**A home screen and native EPUB reader for the Kindle Paperwhite 5.**
+**A faster, simpler way back to your book on Kindle Paperwhite 5.**
+
+Tap **Resume** once to continue reading. Connect **your own Z-Library account** to [download EPUBs directly to your Kindle](#download-directly-from-z-library) over Wi-Fi.
 
 [![Preview 0.9](https://img.shields.io/badge/preview-0.9-225544?style=flat-square)](https://theknightbane.github.io/Margin-for-Kindle/) ![Platform](https://img.shields.io/badge/Paperwhite_5-ARMv7-333333?style=flat-square) ![License](https://img.shields.io/badge/license-GPL_3.0_or_later-555555?style=flat-square)
 
@@ -19,6 +21,28 @@
 
 > [!IMPORTANT]
 > Requires an **already jailbroken Paperwhite 5** with KUAL, X11 and a 1236 × 1648 portrait display. Developed on firmware 5.17.1.0.3. Other configurations are unverified. Margin runs on Kindle firmware. KOReader is optional.
+
+## Try one chapter
+
+[**Explore the interactive screens**](https://theknightbane.github.io/Margin-for-Kindle/) or try a familiar book on your [compatible Kindle](#will-margin-run-on-my-kindle). You can read offline without an account and keep your usual Kindle startup.
+
+1. [Install Margin](#install), open **KUAL → Margin** and choose a DRM-free EPUB in **Library → Read now**.
+2. Tap the middle of the page. Try **Relaxed** for more space or **Compact** for fewer page turns.
+3. Turn a page, tap the upper left to go Home, then tap **Resume**. You’re back where you left off.
+4. Exit from **Settings** to return to Kindle Home. Automatic startup is optional.
+
+## Download directly from Z-Library
+
+1. On your Kindle, open **Margin → Home → Z-Library → Sign in** and use your own account. Choose **Stay signed in after restart** before signing in if you want to keep the session.
+2. Search by title or author. Tap a title or cover to preview available artwork. Tap **Get** or **Get EPUB** for a book you’re authorized to download. Only approve a file host you recognize and trust.
+3. When you see **Saved**, open **Home → Library → Downloads**. Your EPUB is ready to read offline. Direct downloads require no computer, USB cable or companion app.
+
+This unofficial integration depends on service availability. Read [account privacy](#account-privacy) before enabling persistent sign-in. Prefer your own Calibre library? [Connect over Wi-Fi](CALIBRE.md).
+
+## What makes Margin quicker to use?
+
+- **One tap to resume.** Your shelf and EPUB reader share one app. You can also [open Margin automatically](#start-on-boot) after Kindle startup.
+- **Less work on Home.** Margin caches cover thumbnails and the background, then redraws changed regions where possible. In a Mac benchmark, the cached background step took **95% less time**. [See what was measured](#performance-and-source).
 
 ## Already jailbroken and using a different Kindle?
 

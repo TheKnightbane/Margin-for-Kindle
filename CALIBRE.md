@@ -10,11 +10,11 @@ Bring books over your home Wi-Fi and read them offline. Margin fetches individua
 4. Browse five EPUBs per screen. Tap **Get** or anywhere on the title row. Wait for **Saved**, then choose **Home → Library**. Downloads live in `Books/Margin` under the Calibre book UUID.
 5. Choose **Connect/share → Stop Content server** on your computer when done. The downloaded books remain available offline.
 
-Margin 0.6 reads the default library over plain HTTP. It does not send credentials, support HTTPS or connect through a public IP address. Keep authentication enabled on protected libraries and use USB instead. Never forward a port to the internet for Margin.
+Margin 0.9 reads the default library over plain HTTP. It does not send credentials, support HTTPS or connect through a public IP address. Keep authentication enabled on protected libraries and use USB instead. Never forward a port to the internet for Margin.
 
 ## USB and covers
 
-Copy trusted, unencrypted EPUBs into Books or documents over USB, eject and choose **Settings → Refresh books**. Margin generates a landscape cover when artwork is missing. For embedded covers and metadata on macOS, close Margin, connect the Kindle and back up the existing catalog and covers. With Python 3 installed, run from the repository folder
+Copy trusted, unencrypted EPUBs into Books or documents over USB, eject and choose **Settings → Refresh books**. Margin generates a landscape cover when artwork is missing. Margin extracts supported JPEG and PNG covers on the Kindle. For optional batch indexing of covers and metadata on macOS, close Margin, connect the Kindle and back up the existing catalog and covers. With Python 3 installed, run from the repository folder
 
 ```sh
 python3 index.py /Volumes/Kindle /Volumes/Kindle/extensions/margin

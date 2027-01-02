@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension>
+ <information><name>Margin Test</name><version>0.13-preview</version><author>Margin contributors</author><id>margin-test</id></information>
+ <menus><menu type="json" dynamic="true">menu.json</menu></menus>
+</extension>

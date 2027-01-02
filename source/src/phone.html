@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Margin • Phone transfer</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f8f7f0;color:#16392b;max-width:42rem;padding:1.4rem;font:16px/1.55 system-ui,sans-serif}h1,h2{font:normal 2rem Georgia,serif;letter-spacing:-.04em;margin:0 0 .6rem}h1{font-size:3.1rem}section{background:white;border:1px solid #d7ddcf;border-radius:22px;padding:1.2rem;margin:1rem 0}input,button,select{display:block;padding:.8rem;border:1px solid #bbcbbd;color:inherit;background:#fafbf9;font:inherit;border-radius:12px;margin:.6rem 0;width:100%}button{background:#184832;color:white;font-weight:600;border:0}p{margin:.5rem 0}#msg{position:sticky;top:5px;z-index:1;border-radius:12px;padding:10px;background:#e2efd6;overflow-wrap:anywhere}small{letter-spacing:.1em;font-weight:bold}label{display:block;margin-top:1rem}</style>
+<small>MARGIN &nbsp; / &nbsp; KINDLE</small><h1>Phone transfer</h1>
+<p>Keep the transfer screen open on your Kindle. Use a trusted Wi-Fi network. Transfers are unencrypted.</p><div role="status" id="msg">Pair with your Kindle.</div>
+<section id="pair"><label>Code shown on Kindle<input id="code" autocomplete="off" autocapitalize="none" type="password"></label><button id="start">Connect</button></section>
+<main hidden id="main">
+<section><h2>Send to Kindle</h2><label>Choose an EPUB, wallpaper, font or dictionary<input id="file" type="file" accept=".epub,.png,.jpg,.jpeg,.ttf,.otf,.tsv,.idx,.dict,.ifo"></label><button id="send">Send file</button><p>Images become your sleep artwork. Choose a book below to use an image as a cover instead.</p></section>
+<section><h2>Organize a book</h2><select aria-label="Book" id="book"></select>
+<label>Collection<input id="collection" maxlength="50"></label><label>Series<input id="series" maxlength="96"></label><label>Reading order<input inputmode="decimal" placeholder="1.5" id="number" maxlength="16"></label><button id="save">Save organization</button>
+<label>New cover<input type="file" id="image" accept=".jpg,.jpeg,.png"></label><button id="cover">Use as cover</button></section>
+<section><h2>Take a copy</h2><p>Save these private files somewhere safe. A backup includes your progress and notes. Copy books and artwork separately.</p><button id="notes">Download highlights</button><button id="backup">Download reading backup</button></section>
+</main>
+<script>
+const el=id=>document.getElementById(id);let books=[],key=location.hash.slice(1);
+history.replaceState(null,'','/');
+const say=t=>el('msg').textContent=t;
+async function call(path,body=''){
+const r=await fetch('/'+path,{method:'POST',credentials:'omit',headers:{'X-Margin':key},body});
+if(!r.ok)throw Error(r.status===403?'Pairing failed. Check the code.':'Transfer failed. Check the file and Kindle connection.');
+return r}
+function show(){const b=books[+el('book').value];for(const k of ['series','number','collection'])el(k).value=b?.[k]||''}
+el('book').onchange=show;
+async function list(){books=await(await call('list')).json();el('book').replaceChildren(...books.map((b,i)=>new Option(b.title,i)));show();el('pair').hidden=true;el('main').hidden=false}
+function bind(k,fn){el(k).onclick=async()=>{el(k).disabled=true;say('Working…');try{await fn();say('Done. Close transfer on your Kindle when finished.')}catch(e){say(e.message)}finally{el(k).disabled=false}}}
+bind('start',async()=>{key=el('code').value.trim();await list()});
+bind('save',async()=>{if(!books.length)throw Error('Choose a book.');const i=+el('book').value;let data={};for(const k of ['collection','series','number'])data[k]=el(k).value.trim();await call('edit/'+i,JSON.stringify(data));Object.assign(books[i],data)});
+for(const id of ['send','cover'])bind(id,async()=>{const file=el(id==='send'?'file':'image').files[0];if(!file)throw Error('Choose a file.');if(file.size>33554432)throw Error('Use USB for files above 32 MiB.');await call(id==='send'?'file/'+encodeURIComponent(file.name):'cover/'+el('book').value,file);if(id==='send')await list()});
+for(const k of ['notes','backup'])bind(k,async()=>{const blob=await(await call(k)).blob();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=k==='notes'?'highlights.txt':'margin-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});
+if(key)list().then(()=>say('Connected to your Kindle.')).catch(()=>say('Enter the code on your Kindle.'));
+</script></html>

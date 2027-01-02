@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Margin on Kindle</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 6vw 4em;max-width:1210px;background:#f8f8f2;color:#142f26;font:17px/1.55 system-ui,sans-serif}
+h1,h2,.brand{font:normal 2em/1.06 Georgia,serif;letter-spacing:-.04em;margin:0}h1{font-size:clamp(3rem,6vw,5.7rem);margin:0 0 .3em}
+em,a{color:#205340}a{text-underline-offset:.2em}header{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid #bacabc}.brand{font-weight:bold;text-decoration:none}
+main{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin:4rem 0 3rem}main>*{min-width:0}
+small{display:block;font-weight:650;font-size:.78em;letter-spacing:.09em;text-transform:uppercase;color:#376850;margin-bottom:1.6em}
+.btn{display:inline-block;border-radius:100px;background:#174732;color:white;text-decoration:none;font-weight:650;padding:.9em 1.5em;margin:1em 0}.btn:hover{background:#256343}
+ol{padding:0;counter-reset:step;margin:0}li{display:block;position:relative;padding-left:3.5em;margin-bottom:2em}li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:#d5efa1;font-weight:650}li p{margin:.6em 0}
+aside{padding:1.6em 2em;border-radius:18px;background:#e8eee2;margin:0 0 2em}code{font-size:.94em;overflow-wrap:anywhere}aside p:last-child{margin-bottom:0}details{padding:1.2em 0;border-top:1px solid #bacabc}summary{cursor:pointer;font-weight:650}footer{margin:2em 0}a:focus-visible,summary:focus-visible{outline:3px solid #376850;outline-offset:4px}
+@media(max-width:780px){main{grid-template-columns:1fr;margin:2rem 0}li{padding-left:3em}aside{padding:1.25em}.brand{font-size:1.6em}header{font-size:.9em}}
+</style></head>
+<body><header><a class="brand" href="index.html">Margin</a><a href="index.html#compatibility">Check my Kindle</a></header>
+<main><section><small>Kindle · 0.14 preview</small>
+<h1>Open Margin<br><em>like a book.</em></h1>
+<p>For a jailbroken Kindle with Universal Hotfix Library script support. KUAL also works as a launcher where supported.</p>
+<a class="btn" href="downloads/Margin-0.14-Kindle.zip">Download Margin ↓</a>
+<p><strong>Staying on 0.13?</strong> <a href="downloads/Margin-Library-Shortcut.zip">Get just the shortcut</a>. Add Margin.sh to documents. Your existing reader and automatic startup stay in place.</p>
+<a href="#updates">How to upgrade your reader</a></section>
+<ol><li><h2>Connect over USB</h2><p>Download the ZIP and back up your files. Open Kindle storage and find <strong>documents</strong>. That’s the level where the ZIP goes.</p></li>
+<li><h2>Unzip to the drive</h2><p>On Windows, extract to the top of the drive. On Mac, unzip on your computer and copy Margin.sh into <strong>documents</strong> and the margin folder into <strong>extensions</strong>. Create extensions if missing. Merge folders, never replace them.</p></li>
+<li><h2>Eject and tap Margin</h2><p>Unplug and wait for Library to refresh. Tap <strong>Margin</strong> or <strong>Margin.sh</strong>. Choose the full reader only on Paperwhite 5 with firmware 5.17.1.0.3. Other compatible ARMv7 X11 devices can try the offline corner test.</p></li></ol></main>
+<aside><h2>Check your Kindle drive</h2>
+<p><code>documents/Margin.sh</code> — the Library entry</p>
+<p><code>extensions/margin/start.sh</code> — opens the reader from either launcher</p>
+<p><code>extensions/margin/margin</code> — the app itself. Keep the rest of its folder together.</p></aside>
+<details><summary>Where do I put my books?</summary><p>Copy a DRM-free text EPUB into Books or documents. Eject and open Margin → Library. Choose your book and tap Read now. Tap the center for controls or the upper left to close.</p></details>
+<details><summary>Margin is missing from Library</summary><p>Clear filters and confirm the file paths above. Check your hotfix supports Library scripts. Try KUAL → Margin if available. For launch errors check extensions/margin/launch.log.</p></details>
+<details><summary>Can I still open Margin on boot?</summary><p>Yes, on the full PW5 build. Try a book first, then select Settings → Startup → Enable. This adds a system startup job. Remove extensions/margin/start-on-boot via USB and restart to skip the job.</p></details>
+<section id="updates"><h2 style="margin-top:1em">Update when you like</h2><p>Check Settings → More → About Margin. Visit <a href="https://github.com/TheKnightbane/Margin-for-Kindle">GitHub</a> for new versions. Disable startup, exit and back up your entire extensions/margin folder first. Follow the <a href="https://github.com/TheKnightbane/Margin-for-Kindle/blob/main/INSTALL.md#upgrade">USB upgrade instructions</a> and test your last page before enabling startup again.</p></section>
+<footer><a href="SHA256SUMS">Checksums</a> · <a href="https://github.com/TheKnightbane/Margin-for-Kindle/blob/main/INSTALL.md">Full setup and recovery guide</a></footer>
+</body></html>

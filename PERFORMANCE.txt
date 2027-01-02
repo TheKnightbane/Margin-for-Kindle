@@ -1,0 +1,15 @@
+Margin 0.14 preview · Desktop testing
+
+On the development Mac, 70 automated tests passed in each of the standard and portable builds. Two optional benchmarks ran separately. The packaged source was extracted and tested offline. Installation checks covered the archive contents, both launchers and preservation of existing data.
+
+In-memory rendering on the Mac
+
+View                  Median    95th percentile
+Reading page          199 µs    214 µs
+Library                98 µs    110 µs
+
+Each test draws 30 warm-up frames followed by 300 measured frames. The reading test uses the bundled sample EPUB. The library test uses a demo shelf. These numbers exclude input, section layout, file writes, networking, startup and E Ink refresh. They do not predict page-turn time on a Kindle or establish a speed advantage over other readers.
+
+To reproduce the rendering benchmark, install the dependencies described in source/RELEASING.md, change into source and run
+
+cargo test --release --locked reader::speed12 -- --ignored --nocapture --test-threads=1

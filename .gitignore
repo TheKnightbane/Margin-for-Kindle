@@ -1,0 +1,10 @@
+.DS_Store
+._*
+source/target/
+*.pem
+*.key
+preferences.json
+catalog.json
+companion.json
+address.txt
+*.pgm

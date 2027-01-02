@@ -1,37 +1,17 @@
-# From Calibre to Margin
+# Calibre over Wi-Fi · Margin 0.14
 
-Bring books over your home Wi-Fi and read them offline. Margin fetches individual EPUB files, titles and the first listed author. Reading position, bookmarks, collections and preferences stay on this Kindle.
+The full Paperwhite 5 preview supports Calibre’s Content server. Use a trusted private network. Transfers use plain HTTP. Keep protected servers protected. If your server requires HTTPS, Basic authentication or remote access, use USB instead.
 
-## Connect once
+## Connect
 
-1. Put the Kindle and computer on the same trusted, private network. Consider an isolated network without internet access to avoid unexpected firmware updates. Only share a library that other people on this network may access.
-2. In Calibre choose **Connect/share → Start Content server**. Reopen Connect/share to see the computer’s local IP and port. Leave Calibre running and the computer awake.
-3. On Margin Home tap **Calibre → Address**. Enter the private IPv4 address and port, for example `192.168.1.25:8080`. Omit http:// and any path. Tap **Connect**. Margin remembers a successful address.
-4. Browse five EPUBs per screen. Tap **Get** or anywhere on the title row. Wait for **Saved**, then choose **Home → Library**. Downloads live in `Books/Margin` under the Calibre book UUID.
-5. Choose **Connect/share → Stop Content server** on your computer when done. The downloaded books remain available offline.
+Start **Connect/share → Start Content server** on your computer. In **Home → Calibre → Server & login**, choose **Find servers** or **Enter address**. Confirm the private IPv4 address and port on your computer before signing in. Digest credentials last for this session. Select a library, then browse by author, series or tag. Tap a book to download it. Open the saved title in Calibre again to refresh its details or compare progress.
 
-Margin 0.9 reads the default library over plain HTTP. It does not send credentials, support HTTPS or connect through a public IP address. Keep authentication enabled on protected libraries and use USB instead. Never forward a port to the internet for Margin.
+**Progress is optional.** Create a decimal column in Calibre with the lookup name **margin_progress**. Choose **Reading progress** on a saved Calibre title. Confirm which percentage to replace. Sending requires a signed-in account with write permission. Using a percentage on the Kindle estimates a location. It cannot reproduce a specific line or sync annotations.
 
-## USB and covers
+## Browse and troubleshoot
 
-Copy trusted, unencrypted EPUBs into Books or documents over USB, eject and choose **Settings → Refresh books**. Margin generates a landscape cover when artwork is missing. Margin extracts supported JPEG and PNG covers on the Kindle. For optional batch indexing of covers and metadata on macOS, close Margin, connect the Kindle and back up the existing catalog and covers. With Python 3 installed, run from the repository folder
-
-```sh
-python3 index.py /Volumes/Kindle /Volumes/Kindle/extensions/margin
-```
-
-Adjust the volume name if necessary. The tool scans Books and documents, uses macOS sips to make thumbnails, and replaces catalog.json. It does not edit your EPUBs. Eject and reopen Margin.
-
-## Troubleshooting
-
-| Message or symptom | What to check |
-| --- | --- |
-| Cannot connect | Confirm the displayed IP and port, verify the server is running, and check whether guest Wi-Fi isolates devices. Test the URL in a browser on the same network. |
-| Server login required | Use USB. Margin cannot sign in to a protected server. |
-| Empty list | Only EPUBs from the default library appear. Check the format and tap Refresh. |
-| Already saved | Margin skips existing files. It never replaces a saved copy automatically. |
-| Download fails | Check free space, a readable DRM-free text section and the 128 MiB per-book limit. |
-
-The development test ran a local Calibre Content server with two sample books. Margin listed both, downloaded and opened each, and rejected duplicates. This was a loopback test on macOS. Network conditions on a physical Kindle may differ.
-
-[Calibre Content server manual](https://manual.calibre-ebook.com/server.html) · [Back to Margin](README.md)
+- **Find servers** searches your local network briefly. If nothing appears, enter the IPv4 address and port shown by Calibre, for example **192.168.1.10:8080**. Guest Wi-Fi may isolate devices.
+- **Choose library** changes the library for this session. **Authors**, **Series** and **Genres & tags** narrow the results. **Get all** in a series supports up to 100 results. Each EPUB can be up to 128 MiB. Existing files are skipped.
+- **Library → Downloads** opens your saved books offline. Margin stores them in **Books/Margin** using the Calibre UUID. Another copy elsewhere may appear separately.
+- **Refresh details** updates the download record and fills a missing cover where possible. Hand-assigned series take priority. Existing EPUB files stay intact.
+- If a server rejects the request, check the address, account permissions and Digest support. Stop the server when finished. Credentials are discarded on leaving Calibre. No background sync runs.

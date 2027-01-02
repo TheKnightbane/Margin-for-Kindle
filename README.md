@@ -2,34 +2,63 @@
 
 # Margin for Kindle
 
-[**Check my Kindle →**](https://theknightbane.github.io/Margin-for-Kindle/#compatibility)　 ·　 [Model support table](#will-margin-run-on-my-kindle)　 ·　 [Build for another Kindle](PORTING.md)
+**Come back to a story, even when it’s been a while.**
 
+Hold a name to remember a character. Slide across the footer to look back, then lift to return to your page. Margin 0.14 keeps both features on your Kindle.
 
-**A faster, simpler way back to your book on Kindle Paperwhite 5.**
+[**Install in three steps**](INSTALL.md)　 ·　 [**Check my Kindle**](https://theknightbane.github.io/Margin-for-Kindle/#compatibility)　 ·　 [What’s new](CHANGELOG.md)　 ·　 [Reader guide](GUIDE.md)
 
-Tap **Resume** once to continue reading. Connect **your own Z-Library account** to [download EPUBs directly to your Kindle](#download-directly-from-z-library) over Wi-Fi.
+<img src="CatchUp.png" width="31%" alt="Catch me up shows three earlier sentences, recurring names and notes">　<img src="Series.png" width="31%" alt="The Island series in volume order 1, 1.5 and 2">　<img src="Activity.png" width="31%" alt="Reading calendar with a daily goal and annual totals">
 
-[![Preview 0.9](https://img.shields.io/badge/preview-0.9-225544?style=flat-square)](https://theknightbane.github.io/Margin-for-Kindle/) ![Platform](https://img.shields.io/badge/Paperwhite_5-ARMv7-333333?style=flat-square) ![License](https://img.shields.io/badge/license-GPL_3.0_or_later-555555?style=flat-square)
-
-[**Download 0.9 for PW5 ↓**](https://github.com/TheKnightbane/Margin-for-Kindle/releases/download/v0.9.0-preview/Margin-0.9-PW5.zip)　 ·　 [**Explore Margin**](https://theknightbane.github.io/Margin-for-Kindle/)　 ·　 [Installation](#install)　 ·　 [Release notes](CHANGELOG.md)
-
-<img src="Home.png" width="31%" alt="Home with the current book and Resume button">　<img src="Library.png" width="31%" alt="Library grid with reading progress and shelf filters">　<img src="Panel0.png" width="31%" alt="Type controls with a live sample">
-
-*Home, Library and the reading panel rendered with sample books.*
+*Desktop renders with sample books and activity. Fonts and refresh behavior vary on E Ink.*
 
 </div>
 
-> [!IMPORTANT]
-> Requires an **already jailbroken Paperwhite 5** with KUAL, X11 and a 1236 × 1648 portrait display. Developed on firmware 5.17.1.0.3. Other configurations are unverified. Margin runs on Kindle firmware. KOReader is optional.
+## Install
 
-## Try one chapter
+Open Margin from your Kindle Library like a book. Start with a **jailbroken Kindle and Universal Hotfix with Library script support**. KUAL is an optional alternative. Read offline without KOReader or an account.
 
-[**Explore the interactive screens**](https://theknightbane.github.io/Margin-for-Kindle/) or try a familiar book on your [compatible Kindle](#will-margin-run-on-my-kindle). You can read offline without an account and keep your usual Kindle startup.
+1. [**Download Margin 0.14 for Kindle**](https://github.com/TheKnightbane/Margin-for-Kindle/raw/refs/heads/main/downloads/Margin-0.14-Kindle.zip). Connect over USB and back up your files.
+2. **Unzip at the top of Kindle storage**, where you see **documents**. Merge folders. Never replace documents or extensions. Add a DRM-free EPUB to **Books**.
+3. **Eject, unplug and tap Margin** in Library after indexing. If using KUAL, open **KUAL → Margin**.
 
-1. [Install Margin](#install), open **KUAL → Margin** and choose a DRM-free EPUB in **Library → Read now**.
-2. Tap the middle of the page. Try **Relaxed** for more space or **Compact** for fewer page turns.
-3. Turn a page, tap the upper left to go Home, then tap **Resume**. You’re back where you left off.
-4. Exit from **Settings** to return to Kindle Home. Automatic startup is optional.
+**Which mode?** Choose the full reader only on Paperwhite 5 (11th generation), firmware 5.17.1.0.3, with 1236 × 1648 portrait X11. Other compatible ARMv7 X11 Kindles can try offline reading and the corner test. Other models are unconfirmed.
+
+**Upgrading?** [Keep your data and refresh startup](MARGIN-0.14.md). If staying on 0.13, [Add just the Library shortcut](https://github.com/TheKnightbane/Margin-for-Kindle/raw/refs/heads/main/downloads/Margin-Library-Shortcut.zip) to keep your current app and boot setup. Copy **Margin.sh** into **documents**. For a full update, [follow the upgrade steps](INSTALL.md#upgrade) to keep your reading data.
+
+[Mac and Windows instructions](INSTALL.md) · [Checksums](SHA256SUMS) · [Troubleshooting](INSTALL.md#if-something-goes-wrong)
+
+## What’s new in 0.14
+
+[Upgrade and first steps](MARGIN-0.14.md) · [Calibre setup](CALIBRE.md)
+
+<img src="StoryMemory.png" width="31%" alt="A character card with a linked name">　<img src="MarginPeek.png" width="31%" alt="Temporary look back at the previous page">　<img src="Panel4.png" width="31%" alt="Six reading profiles and a text preview">
+
+| Try this | Where to find it |
+| --- | --- |
+| Remember a character | Hold a name → **Story Memory**. Look through recorded passages, link a nickname and review your notes. A mention together is a clue. It does not establish a relationship. |
+| Glance back | Hold the footer and slide through **Peek**. Release to return to the page. |
+| Find the next book | Open **Library → ••• → Discover & organize** for suggestions, history, collections and bulk changes. |
+| Send a book from your phone | Open **Settings → More → Tools & backup → Phone transfer** on trusted private Wi-Fi. Use the same menu to back up or import matching KOReader highlights. |
+| Style your page | Choose from six profiles. Try inline artwork, emphasis and decorative initials. |
+| Keep novellas in order | **Library → Series** reads supported EPUB metadata. Assign 1, 1.5, 2 or your own sequence. **Settings → Check books** flags possible duplicates and gaps without changing your files. |
+| Make reading comfortable | Save a type profile and set tap zones, swipe direction and the title shortcut in **Settings → More → Touch controls**. The full build offers edge slides for light and warmth on supported hardware. |
+| See how much time is left | The footer estimates section and book time as it learns your pace. **Settings → More → Activity & goals** shows your calendar, streak and annual totals. |
+| Keep notes with the book | Use **Companion** for characters, places, relationships, highlights, illustrations and offline dictionary lookups. Bring your own dictionaries. |
+
+<img src="Page.png" width="31%" alt="A page of text with time remaining">　<img src="Companion.png" width="31%" alt="The reading companion menu">　<img src="Touch.png" width="31%" alt="Custom page-turn shortcuts">
+
+## Start on boot
+
+On the full PW5 build, try a book and exit first. Then use **Settings → Startup → Enable**. Kindle firmware starts first, then Margin opens. **Settings → More → Open last book** controls whether you return to your page or Home. Tap the upper left to close the book.
+
+Startup briefly makes the system partition writable and adds a job at **/etc/upstart/margin.conf**. Disable it before upgrading. Use **Refresh** after an upgrade if you left the marker enabled. For USB recovery, remove **extensions/margin/start-on-boot**, eject and restart. See [recovery and removal](INSTALL.md#if-something-goes-wrong).
+
+The full preview supports rotating selected quotes and custom artwork during sleep. Kindle firmware may draw over them. The offline test leaves startup, sleep, hardware lighting, accounts, updates and wireless features off.
+
+## Calibre over Wi-Fi
+
+Open **Home → Calibre → Server & login**. Find your server or enter its private address, choose a library and get an EPUB or a series. Optional Digest sign-in lasts for the session. Reading percentages can be shared manually with a custom column. Use a trusted private network because transfers use unencrypted HTTP. [Full instructions](CALIBRE.md).
 
 ## Download directly from Z-Library
 
@@ -39,60 +68,6 @@ Tap **Resume** once to continue reading. Connect **your own Z-Library account** 
 
 This unofficial integration depends on service availability. Read [account privacy](#account-privacy) before enabling persistent sign-in. Prefer your own Calibre library? [Connect over Wi-Fi](CALIBRE.md).
 
-## What makes Margin quicker to use?
-
-- **One tap to resume.** Your shelf and EPUB reader share one app. You can also [open Margin automatically](#start-on-boot) after Kindle startup.
-- **Less work on Home.** Margin caches cover thumbnails and the background, then redraws changed regions where possible. In a Mac benchmark, the cached background step took **95% less time**. [See what was measured](#performance-and-source).
-
-## Already jailbroken and using a different Kindle?
-
-You can build a **Margin Test** extension for some ARMv7 Kindles with X11. It scales the screen and taps to your resolution and launches manually from KUAL. This is an experimental display test. The regular PW5 installer still supports only the tested configuration.
-
-1. Open **KUAL → KTerm** on the Kindle. Run `uname -m` and `fbset` separately.
-2. Look for `armv7l`. Read the first two numbers on the `geometry` line. Confirm the portrait size and X11 requirements in the guide.
-3. On your computer, use [the step-by-step build guide](PORTING.md) and [port.py](port.py) to generate your own folder. Copy only `margin-test` to `extensions`, eject and choose **KUAL → Margin Test**.
-
-**[Build and test on my Kindle →](PORTING.md)** · [Request support for another device](https://github.com/TheKnightbane/Margin-for-Kindle/issues/new?title=Device%20support%20request)
-
-## Inside 0.9
-
-| Feature | What you can do |
-| --- | --- |
-| **Library** | Switch between covers and a list. Search titles or authors within All, Downloads, Reading, Favorites, Up next, Finished or Unread. Sort by newest, title, author, recent reading or progress. |
-| **Artwork** | See embedded JPEG and PNG covers from compatible EPUBs. Margin caches thumbnails and supplies a landscape fallback when needed. |
-| **Reading** | Resume in one tap. Choose Compact, Default or Relaxed, then adjust type, spacing, margins, alignment and day or night colors. Switch the advance side, hide the footer or try a two-step Sweep. |
-| **Navigation** | Use Places to jump between sections and bookmarks, tap the footer to Go to a location, or return after a jump. Try the gestures in Quick tour. |
-| **Calibre** | Browse your local Content server, save EPUBs over Wi-Fi and read offline. [Set up Calibre](CALIBRE.md) |
-| **Z-Library** | Search by title or author, filter by language, enlarge available covers and browse personal lists. Optional persistent sign-in. [Account and network details](#account-privacy) |
-| **Personalization** | Set separate Home and reading colors, adjust supported light and warmth controls, view reading insights and try The Citadel sleep artwork. Kindle may redraw the lock screen. |
-
-## Install
-
-1. Back up the Kindle. **Upgrading?** Disable Start on boot, exit Margin and back up the entire existing `extensions/margin` folder first.
-2. [Download the PW5 package](https://github.com/TheKnightbane/Margin-for-Kindle/releases/download/v0.9.0-preview/Margin-0.9-PW5.zip), verify [SHA256SUMS](SHA256SUMS) and extract it on your computer.
-3. Copy **margin** into **extensions**. Check for `extensions/margin/start.sh`. Restore your backed-up preferences.json, catalog.json, address.txt and covers if upgrading. The optional [Companion](COMPANION.md) stays on the Mac.
-4. Place unencrypted UTF-8 EPUBs in **Books** or **documents**. Eject safely, open **KUAL → Margin** and try Quick tour. Refresh books in Settings if needed.
-
-Text-focused novels work best. PDF, DRM, inline illustrations and complex layouts are unsupported. Progress is estimated by section.
-
-## Start on boot
-
-<img src="Settings.png" width="24%" align="right" alt="Settings and optional startup">
-
-After testing a book, choose **Settings → Start on boot → Enable** and restart normally. Amazon firmware starts first. Margin opens automatically when the framework is ready. Exit to return to Kindle Home.
-
-This experimental option briefly makes the system partition writable and installs `/etc/upstart/margin.conf`. Disable before upgrading and re-enable after testing the new version to register its checksum.
-
-**USB recovery** — Delete only `extensions/margin/start-on-boot`, eject and restart. Disable startup in Margin before removing the app.
-
-<br clear="right">
-
-## Calibre over Wi-Fi
-
-Start **Connect/share → Start Content server** on a trusted private network. In **Home → Calibre → Address**, enter the private IPv4 address and port shown in Calibre. Tap **Connect → Get**. After **Saved**, open **Library → Downloads**. Books stay in `Books/Margin`.
-
-Transfers are one-way, up to 128 MiB per book. Reading progress stays local. Only the default library over unauthenticated private HTTP is supported. Keep protected servers protected and use USB instead. [Full instructions](CALIBRE.md)
-
 ## Account privacy
 
 Z-Library is an optional, unofficial integration. Only access books you have permission to download. Internet access may expose a jailbroken Kindle to firmware updates. Preview hosts receive your IP and image request without account cookies. Check unfamiliar download hosts before approving a transfer.
@@ -101,40 +76,14 @@ Sign-in lasts while Margin runs. **Stay signed in after restart** is off by defa
 
 ## Performance and source
 
-Margin caches the Home background and thumbnails, delays full scans and updates changed screen regions where possible. An earlier Mac benchmark measured 33.5 µs for copying the cached background versus 702.2 µs for rebuilding and copying it (median of 31 pairs). This measures one operation only. Kindle boot and page-turn speed have not been benchmarked.
+Margin caches nearby pages and artwork, and counts words during layout. A desktop benchmark measured a median of 199 µs to draw a sample reading page in memory. This excludes input, saves, section layout and E Ink refresh. We haven’t measured Kindle page-turn speed against other readers. [Test details](PERFORMANCE.txt)
 
-The download includes Rust source, locked dependencies and build instructions under `margin/source` and `margin/README.md`. [User guide](GUIDE.md) · [License](LICENSE) · [Report a problem](https://github.com/TheKnightbane/Margin-for-Kindle/issues)
+[Browse the Rust code](source/src) · [Check display support](PORTING.md) · [Report a problem](https://github.com/TheKnightbane/Margin-for-Kindle/issues) · [GPL-3.0-or-later](LICENSE)
 
-Derived from [purry03’s Lean Launcher](https://github.com/purry03/Kindle-Customization-Toolkit). GPL-3.0-or-later. The Citadel is AI-generated. Independent community software, unaffiliated with Amazon, Calibre or Z-Library.
+The Kindle ZIP includes the reader source in **extensions/margin/source.zip**. Updates are optional and manual. Download the version you want from GitHub and [upgrade over USB](INSTALL.md#upgrade). Margin makes no background update requests.
 
+Margin grew from [purry03’s Lean Launcher](https://github.com/purry03/Kindle-Customization-Toolkit). AI assisted development and the Citadel illustration. This independent community project is unaffiliated with Amazon, Calibre or Z-Library.
 
 ## Will Margin run on my Kindle?
 
-[**Check your model, setup and firmware**](https://theknightbane.github.io/Margin-for-Kindle/#compatibility) · [All available builds](https://github.com/TheKnightbane/Margin-for-Kindle/releases)
-
-Open **Settings → Device Options → Device Info** and note the model and firmware version. If you only see a nickname, check the device entry under **Devices** in your Amazon account. Match the product line **and** generation. The regular Kindle and Paperwhite can both say “11th generation.”
-
-| Your Kindle | Margin 0.9 status | What to do |
-| --- | --- | --- |
-| Paperwhite 5 (11th generation), firmware 5.17.1.0.3, jailbroken with KUAL and X11 | Tested configuration | [Back up and install](#install). Launch from KUAL before enabling automatic startup. |
-| Paperwhite 5 on another firmware or an unconfirmed edition such as Signature | Unverified | Wait for confirmation of your exact setup. |
-| Earlier or later Paperwhite, Basic, Oasis, Scribe, Colorsoft or any other Kindle | No verified 0.9 build | Skip the PW5 ZIP. Look for a release that explicitly names your model. |
-| Any model without a jailbreak, KUAL or X11 | Missing prerequisites | The ZIP does not install these components. |
-
-<details>
-<summary>Technical checks and how to request another model</summary>
-
-The executable targets ARMv7 Linux. It checks the X11 screen for **1236 × 1648 portrait** and accepts **8 or 32 bits per pixel**. A different size or pixel format stops launch. Matching numbers alone do not establish support.
-
-If you already have a Kindle terminal, these optional read-only commands report the architecture and framebuffer geometry.
-
-```sh
-uname -m
-fbset
-```
-
-The development unit reports `armv7l` and `geometry 1236 1648 1248 3296 8`. The first two numbers are visible pixels. The next two describe the virtual buffer. This does not verify X11 or safe startup.
-
-[Request model support](https://github.com/TheKnightbane/Margin-for-Kindle/issues/new?title=Device%20support%20request). Include the model, generation, firmware and optional architecture and geometry. **Never post your serial number, account details or a full Device Info screenshot.**
-
-</details>
+The full package targets the Paperwhite 5 configuration above. For a different model, [read how the offline test checks the display](PORTING.md). Matching a screen size alone cannot establish support. Please keep serial numbers and account details out of public reports.
